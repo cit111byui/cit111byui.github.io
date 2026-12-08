@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang='en-us'>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Week 3 - How Do We Store Data?</title>
+    <link href="css/outline_styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <main>
+      <nav>
+        <div class="tab">
+            <a href="./week1.html"><button class="tablinks">1 Data</button></a>
+            <a href="./week2.html"><button class="tablinks">2 Questions</button></a>
+            <a href="./week3.html"><button class="active" class="tablinks">3 Datatypes</button></a>
+            <a href="./week4.html"><button class="tablinks">4 Relational</button></a>
+            <a href="./week5.html"><button class="tablinks">5 Design</button></a>
+            <a href="./week6.html"><button class="tablinks">6 Inserting</button></a>
+            <a href="./week7.html"><button class="tablinks">7 Queries</button></a>
+            <a href="./week8.html"><button class="tablinks">8 Functions</button></a>
+            <a href="./week9.html"><button class="tablinks">9 Joins</button></a>
+            <a href="./week10.html"><button class="tablinks">10 Aggregates</button></a>
+            <a href="./week11.html"><button class="tablinks">11 More</button></a>
+            </div>
+        </nav> 
+      <div id='text'>
+        <h1>3 How Do We Store Data?</h1>
+        <h2>Stored Data</h2>
+        <p>
+            Businesses depend on data stored in databases. For example, consider Amazon.com. It has a vast amount of data. When you search for a product, your search text becomes part of a question that is asked of the data (a query for their database), and the results are sorted and filtered down to what you are looking for. The Church of Jesus Christ has huge stores of data that it uses for family history or for church organizations and membership records. Social media sites store vast amounts of information on its many users.  The financial world relies on billions of transactions that are stored in databases. Banks, companies, clients, customers, vendors, orders from all sorts of retail transactions all rely on databases. 
+        </p>
+        <p>
+            Companies can also make decisions regarding their next moves by querying their data, seeing trends, patterns, and then plan accordingly. We are surrounded by data, and it is growing every day. There is a need for people who can organize this data in a useful way so it can be used productively. 
+        </p>
+        <h2>Database Models</h2>
+        <p>
+            A database model determines the logical structure of a database and determines in which manner data can be stored, organized, and manipulated. There are different types of database models for structuring a database. 
+        </p>
+        <h3>Older models: network and hierarchical</h3>
+        <p>
+            A hierarchical database organizes data in a tree-like structure with parent and child nodes. Each child node will have only one parent node. Each parent node can have many child nodes. When data needs to be retrieved the whole tree is searched. This model was widely used during the mainframe era in the 1960s. It can still be used for storing file systems and geographic information. It allows for high performance needs, but its structure is very rigid.
+        </p>
+        <br>
+        <img src="images/hierarchical_model.png" alt="hierarchical model diagram" width="50%">
+        <br>
+        <p>
+            The network model is an extension of the hierarchical database model. With the network model, each child node can have more than one parent. This allows more flexibility. The network model was widely used before the relational model was introduced. Unfortunately, it was difficult to implement and maintain.
+        </p>
+        <h3>Relational Model</h3>
+        <p>
+            The relational database model was introduced in the 1970s. A relational database model organizes data in rows and tables, which in turn can be accessed and linked to other rows and tables by sharing a common field. The relational model is by far the most common type of database model, and that is what we will be studying for the rest of this course, but there are other models to be aware of and understand. 
+         </p>
+          <br>
+        <img src="images/relational_model.png" alt="relatinal model diagram" width="50%">
+        <br>
+         <h3>Object-oriented models</h3>
+         <p>
+            The term object-oriented database model was first introduced in the mid 1980s. An object-oriented database (OODB) is a database that represents data as an object with properties and methods. The object-oriented database model is an alternative to the relational model and uses a combination of object-oriented and relational database principles to process data. This model combines database capabilities with object-oriented programming language capabilities.
+        </p>
+        <br>
+        <img src="images/object-oriented_model.png" alt="object-oriented model diagram" width="50%">
+        <br>
+        <h3>Semi-structured or Unstructured data models</h3>
+        <p>
+            With the emergence of ‘Big Data’ in the late 2000s, the unstructured database had its beginning. Some databases have such a large scale that a relational database model begins to have limitations. A very large-scale relational database has to be distributed on multiple servers. Handling tables across different servers can be difficult. Also, the type of data you need to store might not fit into structured relational tables easily or might require a very complex structure to make it work. In these cases, a semi-structured or unstructured database model might be used.  NoSQL is a type of unstructured database model. NoSQL is an abbreviation for ‘Not Only SQL’.  A NoSQL database can store virtually any structure. New columns can be created easily. In fact, a NoSQL database doesn't even need a predefined schema (or data model). 
+        </p>
+        <p>
+            Relational databases just weren’t designed to handle the quantity of data, number of users, and ever-changing data requirements for large systems like Amazon and Facebook.  Even the church has used NoSQL for years to process billions of transactions. The amount of data volume in these types of systems just can’t be managed by a single relational database system. NoSQL databases can provide high performance at an extremely large scale. They can handle billions of queries in a small amount of time. NoSQL databases also have far more relaxed data model restrictions. 
+        </p>
+        <p>
+            There are, however, limitations to NoSQL databases. The data doesn’t always stay consistent across the entire database as it moves around. This affects consistency on multiple servers.  The times that transactions are saved differs from the more consistent saving times with relational systems. There are also many different NoSQL products, some with steep learning curves. Most organizations are not big enough to need an unstructured database like NoSQL. The vast majority of databases are still relational databases using SQL.
+        </p>
+        <p>
+            Popular NoSQL Database management software products include:
+            <ul>
+                <li>MongoDB – open-source, uses a weakly typed JSON structure, written in C++</li>
+                <li>Cassandra – developed at Facebook, uses distributed data storage, and is a columner database</li>
+                <li>Dynamo – Amazon proprietary database, allows documents and graphs as data</li>
+                <li>CouchDB – open source, high concurrency with strict consistency, uses JSON to store data and JavaScript as its query language</li>
+            </ul>
+        
+        <h2 id="data-types">Data Types</h2>
+        <p>A data type defines what a column can hold. These SQL spellings work in both systems unless noted. In pgAdmin, use the full PostgreSQL name shown in parentheses.</p>
+        <h3>String Data Types</h3>
+        <table>
+            <tr><th>Type</th><th>When to use it</th></tr>
+            <tr><td><code>CHAR(n)</code> (<code>character</code>)</td><td>Fixed length, padded with spaces when shorter. For example, <code>CHAR(2)</code> can hold a state abbreviation such as <code>'ID'</code>. The type alone does not validate state codes.</td></tr>
+            <tr><td><code>VARCHAR(n)</code> (<code>character varying</code>)</td><td>Variable length. <code>VARCHAR(10)</code> accepts up to 10 characters; not all 10 are required. A ZIP code such as <code>'02108'</code> or <code>'02108-1234'</code> is text, not a number.</td></tr>
+            <tr><td><code>TEXT</code></td><td>Variable-length text for values such as descriptions. In PostgreSQL, use it when you do not need a specific maximum length. Both systems support <code>TEXT</code>, but their size limits differ.</td></tr>
+        </table>
+        <p>An <code>ENUM</code> stores one label from a predefined list. MySQL defines the list in the column declaration; PostgreSQL first defines a named type, for example <code>CREATE TYPE order_status AS ENUM ('pending', 'shipped');</code>. A lookup table is often a better choice if the labels change or need more information. MySQL also has <code>SET</code> for multiple labels. PostgreSQL does not; a linking table works in either system for multiple choices.</p>
+        <h3>Numeric and Boolean Data Types</h3>
+        <table>
+            <tr><th>Type</th><th>When to use it</th></tr>
+            <tr><td><code>INT</code> (<code>integer</code>)</td><td>Whole numbers such as manually assigned IDs or quantities.</td></tr>
+            <tr><td><code>DECIMAL(p,s)</code> (<code>numeric</code> in PostgreSQL)</td><td>Exact decimal numbers. <code>DECIMAL(10,2)</code> allows 10 digits total, with 2 after the decimal point. Use it for a price such as <code>12.50</code>.</td></tr>
+            <tr><td><code>BOOLEAN</code></td><td>Use <code>TRUE</code> or <code>FALSE</code> without quotes. PostgreSQL has a true Boolean type; MySQL treats this type name as an alias for <code>TINYINT(1)</code>. PostgreSQL does not have <code>TINYINT</code>; <code>smallint</code> is an option for small whole numbers.</td></tr>
+        </table>
+        <h3>Date and Time Data Types</h3>
+        <table>
+            <tr><th>Type</th><th>Example and use</th></tr>
+            <tr><td><code>DATE</code></td><td><code>'2027-01-06'</code>: a calendar date. The supported ranges differ by system.</td></tr>
+            <tr><td><code>TIME</code> (<code>time without time zone</code> in pgAdmin)</td><td><code>'14:30:00'</code>: a time of day. MySQL also permits elapsed-time values in its <code>TIME</code> type.</td></tr>
+            <tr><td>MySQL <code>DATETIME</code>; PostgreSQL <code>timestamp without time zone</code></td><td><code>'2027-01-06 14:30:00'</code>: a local date and time, with no offset.</td></tr>
+            <tr><td>PostgreSQL <code>timestamp with time zone</code></td><td><code>'2027-01-06 14:30:00-07:00'</code>: a specific instant. PostgreSQL displays it in the session’s time zone, not necessarily the offset originally entered.</td></tr>
+            <tr><td>MySQL <code>YEAR</code>; PostgreSQL <code>integer</code> for a standalone year</td><td>Store <code>2027</code> when you only need the year. If you already store a date, use <code>EXTRACT(YEAR FROM date_column)</code> in either system.</td></tr>
+        </table>
+        <p>Use straight single quotes for text and date values in SQL. Leave numeric and Boolean literals unquoted. For binary file contents, MySQL offers <code>BLOB</code> types and PostgreSQL offers <code>bytea</code>.</p>
+        <p><a href="https://www.postgresql.org/docs/current/datatype.html">PostgreSQL data type reference</a></p>
+
+      </div>
+    </main>
+    <footer>
+        <hr>
+        <p>ITM 111 - Introduction to Databases - BYUI - andersonju</p>
+    </footer>
+        <script type="text/javascript" src="scripts/script.js">
+        </script>
+</body>
+
+</html>

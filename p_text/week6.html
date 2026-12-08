@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang='en-us'>
+
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD and Constraints</title>
+    <link href="./css/outline_styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <main>
+      <nav>
+        <div class="tab">
+            <a href="./week1.html"><button class="tablinks">1 Data</button></a>
+            <a href="./week2.html"><button class="tablinks">2 Questions</button></a>
+            <a href="./week3.html"><button class="tablinks">3 Datatypes</button></a>
+            <a href="./week4.html"><button class="tablinks">4 Relational</button></a>
+            <a href="./week5.html"><button class="tablinks">5 Design</button></a>
+            <a href="./week6.html"><button class="active" class="tablinks">6 Inserting</button></a>
+            <a href="./week7.html"><button class="tablinks">7 Queries</button></a>
+            <a href="./week8.html"><button class="tablinks">8 Functions</button></a>
+            <a href="./week9.html"><button class="tablinks">9 Joins</button></a>
+            <a href="./week10.html"><button class="tablinks">10 Aggregates</button></a>
+            <a href="./week11.html"><button class="tablinks">11 More</button></a>
+            </div>
+        </nav> 
+       <div id='text'>
+        <h1>6 How Do We Enter and Edit Data?</h1>
+        <h2>INSERT Statement</h2>
+        
+        <h3>The INSERT Statement Syntax:</h3>
+        <h3 class="syntax">INSERT INTO table_name (column_list) VALUES (value_list)</h3>
+        <p>
+            Let’s add some data to the course table. There are two different ways to add one or more rows of data to your tables with the INSERT statement. 
+        </p>
+        <p>
+            The first way is without a column list. If you omit the column list in these examples, supply each value in the table’s column order. Prefer an explicit column list so the statement does not depend on that order.  
+        </p>
+        <h2>No Column List, One Row</h2>
+        <pre>
+
+ INSERT INTO course VALUES
+ (1, 'Intro to Databases', '111', 3, 1);
+            </pre>
+        <h2>No Column List, Multiple Rows</h2>
+        <pre>
+
+ INSERT INTO course VALUES
+ (2, 'Economics', '388', 4, 2),
+ (3, 'Micro Economics', '150', 3, 2),
+ (4, 'Classical Heritage', '376', 2, 3);
+            </pre>
+        <p>
+            The second way is with a column list. The columns in the list don’t have to be in any particular order, but the values must be in the same order as the columns are listed in the INSERT statement. Here we have left the same order of columns that is shown in the column definition image but we don’t have to keep that order. 
+        </p>
+        <h2>Using a Column List, One Row</h2>
+        <pre>
+
+ INSERT INTO course 
+    (courseid, name, number, credit, departmentid)
+ VALUES
+    (1, 'Intro to Databases', '111', 3, 1);
+            </pre>
+        <h2>Using a Column List, Multiple Rows</h2>
+        <pre>
+
+ INSERT INTO course 
+    (courseid, name, number, credit, departmentid)
+ VALUES
+    (2, 'Economics', '388', 4, 2),
+    (3, 'Micro Economics', '150', 3, 2),
+    (4, 'Classical Heritage', '376', 2, 3);
+            </pre>
+
+        
+        <p>
+            Let's take a look at the artist table. Two columns in the artist table have NULL as the default value if nothing is entered for that column (mname and dod--some artist may not have a middlename and they may not have a date of death yet because they are still living). Also the local column has a default value of <code>'n'</code>. That column tells us whether an artist is local or not. Most artists are not local, so the value of ‘n’ will be inserted into that column if no other value is placed there as data is entered for that row. 
+        </p>
+        <p>
+            We can insert data into this table in a few different ways.
+        </p>
+        <p>
+            We can use the keyword of DEFAULT instead of an actual integer for any auto-incremented field. And we can also use NULL to leave a data value null. Or DEFAULT to enter the default value.
+        </p>
+        <pre>
+
+ INSERT INTO artist VALUES
+ (DEFAULT, 'Vincent', NULL, 'van Gogh', 1853, NULL, 'France', DEFAULT);
+            </pre>
+        <p>
+            Since we already defined NULL in our column definitions for mname and dod, we could have also used DEFAULT for mname and dod instead of NULL.
+        </p>
+        <p>
+            Or this INSERT would do the same thing.
+        </p>
+
+        <pre>
+
+ INSERT INTO artist 
+    (fname, lname, dob, country)
+ VALUES
+    ('Vincent', 'van Gogh', 1853, 'France');
+            </pre>
+        <p>
+            Because we have an auto-increment for artist_id, it will be filled in automatically and mname, dod, and local will all get the default values filled in automatically from the column definitions.
+        </p>
+        <p><strong>Manually assigned IDs:</strong> If your course table has no generated ID, include <code>artist_id</code> and supply an unused ID. The example below assumes 2 is unused; if you choose another ID, use that ID in the later UPDATE and DELETE examples. <strong>MySQL Workbench:</strong> You can also enter values in the data grid without typing SQL quotes.</p>
+
+<p><strong>Alternative for a table with manual IDs</strong></p>
+        <pre>
+INSERT INTO artist (artist_id, fname, lname, dob, country)
+VALUES (2, 'Vincent', 'van Gogh', 1853, 'France');
+        </pre>
+
+        <h1>UPDATE Statement</h1>
+        <h3>The UPDATE Statement Syntax:</h3>
+        <h3 class="syntax">UPDATE table_name <br>SET column_name = expression <br>WHERE search_condition</h3>
+        <p>
+            To modify or edit data that is already entered into a table, you can use the UPDATE statement.
+        </p>
+        <p>
+            Check the ID of the row you inserted with SELECT first. If the ID is 2, this UPDATE changes Vincent’s first name to Vinny.
+        </p>
+        <pre>
+
+ UPDATE artist 
+ SET fname = 'Vinny' 
+ WHERE artist_id = 2;
+
+            </pre>
+
+        <h1>DELETE Statement</h1>
+        <h3>The DELETE Statement Syntax:</h3>
+        <h3 class="syntax">DELETE FROM table_name <br>WHERE search_condition</h3>
+        <p>
+            To delete a row of a table we can use a DELETE statement.
+        </p>
+        <p>
+            If we wanted to delete the van Gogh row from our table, we could use this DELETE statement.
+        </p>
+        <pre>
+
+ DELETE FROM artist  
+ WHERE artist_id = 2;
+
+            </pre>
+
+        <p>Before running UPDATE or DELETE, run a SELECT with the same WHERE condition to verify which rows it will affect. Without WHERE, every row is affected. </p>
+        <p>An ERD tool can generate the CREATE TABLE statements. In pgAdmin’s ERD Tool, use <strong>Generate SQL</strong>, check the target database and schema, and review the generated primary and foreign keys before running it.</p>
+
+        <h1>Referential Integrity and Foreign Key Constraints</h1>
+        <p>A foreign key keeps a relationship valid by checking that a non-NULL reference matches a row in the referenced table. The foreign key alone does not make the reference required; use <code>NOT NULL</code> when it is required.</p>
+        <p>With the default restrictive behavior, a row cannot be deleted or its key changed if dependent rows would still point to it. This is true in both systems.</p>
+        <p>Check the foreign key’s ON DELETE and ON UPDATE settings before changing related rows. These settings determine what happens to the dependent rows; do not assume that a delete cascades.</p>
+
+      </div>
+    </main>
+    <footer>
+            <hr>
+            <p>ITM 111 - Introduction to Databases - BYUI - andersonju</p>
+        </footer>
+</body>
+
+</html>
